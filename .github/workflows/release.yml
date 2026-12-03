@@ -79,10 +79,10 @@ jobs:
           - runner: ubuntu-24.04-arm
             target: aarch64-unknown-linux-musl
             asset: cargo-mutants-aarch64-unknown-linux-musl-static
-          - runner: macos-latest
+          - runner: xcode-27
             target: x86_64-apple-darwin
             asset: cargo-mutants-x86_64-apple-darwin
-          - runner: macos-latest
+          - runner: xcode-27
             target: aarch64-apple-darwin
             asset: cargo-mutants-aarch64-apple-darwin
     steps:
