@@ -91,6 +91,22 @@ static SPONSOR_MESSAGE: &str = cstr!(
     "<magenta><bold>Support and accelerate cargo-mutants at <<https://github.com/sponsors/sourcefrog>></></>"
 );
 
+/// Footer for the primary help of this maintained fork.
+const OWNED_FOOTER: &str = include_str!("owned.footer");
+
+/// The sponsor message followed by the owned-tool footer, for the end of `--help`.
+fn sponsor_and_owned_footer() -> String {
+    format!("{SPONSOR_MESSAGE}\n\n{OWNED_FOOTER}")
+}
+
+/// Wrap help at the terminal width, but never at clap's fallback of 100 columns when
+/// there is no terminal, which would split the footer's lines.
+fn help_term_width() -> usize {
+    ::console::Term::stdout()
+        .size_checked()
+        .map_or(0, |(_rows, cols)| usize::from(cols))
+}
+
 #[mutants::skip] // only visual effects, not worth testing
 const CLAP_STYLES: Styles = Styles::styled()
     .header(
@@ -111,7 +127,13 @@ const CLAP_STYLES: Styles = Styles::styled()
     .placeholder(styling::AnsiColor::Cyan.on_default());
 
 #[derive(Parser)]
-#[command(name = "cargo", bin_name = "cargo", styles(CLAP_STYLES))]
+#[command(
+    name = "cargo",
+    bin_name = "cargo",
+    after_help = OWNED_FOOTER,
+    term_width = help_term_width(),
+    styles(CLAP_STYLES)
+)]
 enum Cargo {
     #[command(name = "mutants", styles(CLAP_STYLES))]
     Mutants(Args),
@@ -141,7 +163,7 @@ pub enum SchemaType {
 #[command(
     author,
     about,
-    after_help = SPONSOR_MESSAGE,
+    after_help = sponsor_and_owned_footer(),
     styles(CLAP_STYLES)
 )]
 pub struct Args {
