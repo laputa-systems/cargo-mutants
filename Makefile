@@ -5,8 +5,12 @@ help:
 	@printf '%s\n' 'make test: run the test suite' 'make clean: remove local build outputs'
 
 .PHONY: test
+
+# Builds use Forge when it is on PATH (the buildlib forge tool installs it),
+# and plain cargo otherwise.
+CARGO ?= $(if $(shell command -v forge 2>/dev/null),forge,cargo)
 test:
-	cargo test --locked --workspace --all-features
+	$(CARGO) test --locked --workspace --all-features
 
 .PHONY: clean
 clean:
