@@ -1,0 +1,12 @@
+# Links with the lld that ships with Rust, against stubs of the system symbols that owned
+# programs import, so a build needs neither Xcode nor the command line tools. Buildlib's
+# `darwin-sdk` command writes sdk/.
+[target.aarch64-apple-darwin]
+linker = "rust-lld"
+rustflags = ["-Clinker-flavor=ld64.lld", "-Clink-args=-platform_version macos 11.0 26.0"]
+
+[env]
+SDKROOT = { value = "sdk", relative = true, force = true }
+# The tests run Cargo in directories outside this one, which do not read this file.
+CARGO_TARGET_AARCH64_APPLE_DARWIN_LINKER = "rust-lld"
+CARGO_TARGET_AARCH64_APPLE_DARWIN_RUSTFLAGS = "-Clinker-flavor=ld64.lld -Clink-arg=-platform_version -Clink-arg=macos -Clink-arg=11.0 -Clink-arg=26.0"

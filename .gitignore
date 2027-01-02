@@ -1,7 +1,6 @@
 target
 mutants.out
 mutants.out.old
-.cargo/config.toml
 wiki
 .vscode/
 book/book
